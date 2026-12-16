@@ -112,7 +112,7 @@ export default function LayoutPanel({ onClose }: { onClose: () => void }) {
   }
 
   return (
-    <div className="fixed inset-0 z-[900] flex items-center justify-center bg-black/50 p-4" onClick={onClose}>
+    <div className="fixed inset-0 z-[900] flex items-center justify-center bg-admin-ink/45 p-4 backdrop-blur-sm" onClick={onClose}>
       <div className="max-h-[85vh] w-full max-w-md overflow-y-auto rounded-lg bg-white p-4" onClick={(e) => e.stopPropagation()}>
         <div className="mb-3 flex items-center justify-between">
           <h3 className="text-sm font-semibold text-admin-ink">☰ Organizar página</h3>
@@ -165,7 +165,7 @@ export default function LayoutPanel({ onClose }: { onClose: () => void }) {
       </div>
 
       {showNewModal && (
-        <div className="fixed inset-0 z-[950] flex items-center justify-center bg-black/60 p-4" onClick={() => setShowNewModal(false)}>
+        <div className="fixed inset-0 z-[950] flex items-center justify-center bg-admin-ink/55 p-4 backdrop-blur-sm" onClick={() => setShowNewModal(false)}>
           <div className="w-full max-w-sm rounded-lg bg-white p-4" onClick={(e) => e.stopPropagation()}>
             <h4 className="mb-3 text-sm font-semibold text-admin-ink">Nueva sección</h4>
             <label className="mb-1 block text-xs text-admin-ink/60">Plantilla</label>
@@ -206,7 +206,7 @@ export default function LayoutPanel({ onClose }: { onClose: () => void }) {
       )}
 
       {deleteConfirm && (
-        <div className="fixed inset-0 z-[950] flex items-center justify-center bg-black/60 p-4" onClick={() => setDeleteConfirm(null)}>
+        <div className="fixed inset-0 z-[950] flex items-center justify-center bg-admin-ink/55 p-4 backdrop-blur-sm" onClick={() => setDeleteConfirm(null)}>
           <div className="w-full max-w-sm rounded-lg bg-white p-4" onClick={(e) => e.stopPropagation()}>
             <p className="mb-4 text-sm text-admin-ink">¿Eliminar esta sección? Esta acción no se puede deshacer.</p>
             <div className="flex justify-end gap-2">

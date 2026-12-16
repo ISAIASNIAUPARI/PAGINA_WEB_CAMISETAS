@@ -158,7 +158,7 @@ export default function ButtonsEditor({
   }
 
   return (
-    <div className="fixed right-4 top-20 z-[900] flex max-h-[calc(100vh-6rem)] w-[280px] max-w-[90vw] flex-col rounded-lg bg-[#1c1c1a] p-3 text-white shadow-2xl">
+    <div className="fixed right-4 top-20 z-[900] flex max-h-[calc(100vh-6rem)] w-[280px] max-w-[90vw] flex-col rounded-xl bg-admin-sidebar p-3 text-white shadow-2xl ring-1 ring-white/10">
       <div className="mb-1 flex items-center justify-between">
         <h4 className="text-xs font-semibold uppercase tracking-wide text-white/90">
           Botones de «{sectionLabel}» ({buttons.length}/{MAX_BUTTONS})

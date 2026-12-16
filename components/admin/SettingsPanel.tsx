@@ -238,7 +238,7 @@ export default function SettingsPanel({ onClose }: { onClose: () => void }) {
   const unsafeWa = /^\s*(javascript:|data:)/i.test(settings.whatsappLink ?? '')
 
   return (
-    <div className="fixed inset-0 z-[900] flex items-center justify-center bg-black/50 p-4" onClick={onClose}>
+    <div className="fixed inset-0 z-[900] flex items-center justify-center bg-admin-ink/45 p-4 backdrop-blur-sm" onClick={onClose}>
       <div className="flex max-h-[90vh] w-full max-w-md flex-col overflow-hidden rounded-lg bg-white" onClick={(e) => e.stopPropagation()}>
         <div className="flex flex-none items-center justify-between border-b border-admin-line px-4 py-3">
           <h3 className="text-sm font-semibold text-admin-ink">⚙️ Configuración</h3>

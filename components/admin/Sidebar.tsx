@@ -22,7 +22,10 @@ export function Sidebar({ mobileView }: { mobileView?: boolean }) {
   return (
     <aside className="admin-sidebar">
       <div className="admin-sidebar-head">
-        <span className="admin-sidebar-label">{selected.label}</span>
+        <div className="min-w-0">
+          <span className="admin-sidebar-kicker">Editando</span>
+          <span className="admin-sidebar-label">{selected.label}</span>
+        </div>
         <button type="button" onClick={clear} className="admin-sidebar-close" title="Cerrar edición">
           ×
         </button>

@@ -26,11 +26,19 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="grid min-h-screen place-items-center px-5 [background:radial-gradient(900px_600px_at_50%_0%,rgba(75,19,102,.35),transparent_60%),#050505]">
-      <form onSubmit={submit} className="w-full max-w-sm rounded-lg border border-line bg-ink-2 p-8">
-        <p className="mb-2 text-sm font-medium tracking-[.42em] text-snow">LAMS STUDIO</p>
-        <h1 className="mb-6 font-mono text-[11px] tracking-[.22em] text-mute uppercase">Panel de edición</h1>
-        <label className="mb-2 block text-[11px] tracking-[.08em] text-mute uppercase" htmlFor="pw">
+    <main className="grid min-h-screen place-items-center bg-admin-bg px-5 [background-image:radial-gradient(700px_420px_at_50%_-10%,rgba(11,98,196,.18),transparent_70%)]">
+      <form
+        onSubmit={submit}
+        className="w-full max-w-sm rounded-2xl border border-admin-line bg-white p-8 shadow-[0_24px_60px_-28px_rgba(6,42,82,.45)]"
+      >
+        <div className="mb-7 flex items-center gap-2.5">
+          <span className="h-7 w-1.5 rounded-full bg-admin-highlight" aria-hidden="true" />
+          <div>
+            <p className="text-base font-semibold tracking-wide text-admin-ink">Webcraft</p>
+            <p className="text-xs text-admin-ink/55">Panel de edición · LAMS STUDIO</p>
+          </div>
+        </div>
+        <label className="mb-2 block text-xs font-medium text-admin-ink/70" htmlFor="pw">
           Contraseña
         </label>
         <input
@@ -39,12 +47,16 @@ export default function LoginPage() {
           autoFocus
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="mb-4 w-full rounded border border-line bg-ink px-3.5 py-3 text-sm text-fog outline-none focus:border-violet"
+          className="mb-4 w-full rounded-lg border border-admin-line bg-admin-bg/50 px-3.5 py-3 text-sm text-admin-ink transition-shadow outline-none focus:border-admin-primary focus:bg-white focus:ring-4 focus:ring-admin-primary/15"
         />
-        {error && <p className="mb-4 text-sm text-[#ff8a8a]">{error}</p>}
+        {error && (
+          <p className="mb-4 rounded-lg bg-admin-danger/10 px-3 py-2 text-sm text-admin-danger" role="alert">
+            {error}
+          </p>
+        )}
         <button
           disabled={busy}
-          className="w-full rounded bg-fog py-3 font-mono text-[11px] tracking-[.18em] text-ink uppercase transition-colors hover:bg-violet disabled:opacity-50"
+          className="w-full rounded-lg bg-admin-primary py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-admin-primary-dark disabled:opacity-50"
         >
           {busy ? 'Entrando…' : 'Entrar'}
         </button>

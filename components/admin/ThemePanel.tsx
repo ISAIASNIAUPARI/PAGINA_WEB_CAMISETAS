@@ -40,7 +40,7 @@ export default function ThemePanel({ onClose }: { onClose: () => void }) {
   }
 
   return (
-    <div className="fixed inset-0 z-[900] flex items-center justify-center bg-black/50 p-4" onClick={revertAndClose}>
+    <div className="fixed inset-0 z-[900] flex items-center justify-center bg-admin-ink/45 p-4 backdrop-blur-sm" onClick={revertAndClose}>
       <div className="w-full max-w-sm rounded-lg bg-white p-4" onClick={(e) => e.stopPropagation()}>
         <div className="mb-3 flex items-center justify-between">
           <h3 className="text-sm font-semibold text-admin-ink">🎨 Personalizar tema</h3>
