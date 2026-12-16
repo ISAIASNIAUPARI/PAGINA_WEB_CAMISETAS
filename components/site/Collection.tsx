@@ -29,12 +29,12 @@ function ProductCard({
   const set = onChange ? (patch: Partial<Product>) => onChange({ ...p, ...patch }) : undefined
   const k = (f: string) => `products.${p.id}.${f}`
 
+  // Panel del producto: se abre haciendo clic en el precio. (La pastilla
+  // «⚙ Datos» y el «color del punto» se quitaron: el precio ya se edita aquí.)
   const controls = () => (
     <div>
-      <p className="mb-3 text-[11px] leading-snug text-white/55">Los textos del producto se editan haciendo clic sobre ellos; la foto, haciendo clic en la imagen.</p>
       <SideField label="Precio (USD)" type="number" value={p.price} onChange={(v) => set?.({ price: Number(v) || 0 })} />
-      <SideField label="Color del punto" type="color" value={p.colorHex} onChange={(v) => set?.({ colorHex: v })} />
-      <SideField label="Etiqueta (Nuevo, Final… vacío = sin etiqueta)" value={p.chip} onChange={(v) => set?.({ chip: v })} />
+      <p className="mb-3 text-[11px] leading-snug text-white/55">Los textos del producto se editan haciendo clic sobre ellos; la foto, haciendo clic en la imagen.</p>
       <SideButton onClick={() => onDuplicate?.()}>+ Duplicar producto</SideButton>
       <SideButton danger onClick={() => onRemove?.()}>
         Eliminar producto
@@ -50,13 +50,6 @@ function ProductCard({
         </span>
         {p.chip && !edit && (
           <span className="rounded-full border border-fog/25 px-2.5 py-1 font-mono text-[9.5px] tracking-[.1em] text-fog uppercase">{p.chip}</span>
-        )}
-        {edit && (
-          <SelectArea label={`Producto — ${p.name}`} controls={controls}>
-            <span className="rounded-full border border-violet/70 bg-plum/60 px-2.5 py-1 font-mono text-[9.5px] tracking-[.1em] text-snow uppercase">
-              {p.chip ? `${p.chip} · ` : ''}⚙ Datos
-            </span>
-          </SelectArea>
         )}
       </div>
       <div
@@ -96,9 +89,7 @@ function ProductCard({
             <Txt k={k('colorName')} label="Nombre del color" value={p.colorName} onChange={set && ((v) => set({ colorName: v }))} />
           </span>
         </div>
-        <SelectArea label={`Precio — ${p.name}`} className="pt-4" controls={() => (
-          <SideField label="Precio (USD)" type="number" value={p.price} onChange={(v) => set?.({ price: Number(v) || 0 })} />
-        )}>
+        <SelectArea label={`Producto — ${p.name}`} className="pt-4" controls={controls}>
           <span className={`${edit ? '' : 'pt-4 '}font-mono text-[13px] text-fog`}>{money(p.price)}</span>
         </SelectArea>
       </div>

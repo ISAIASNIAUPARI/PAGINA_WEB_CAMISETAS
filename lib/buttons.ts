@@ -57,8 +57,10 @@ export function buttonTextScale(b: { textSize?: number }): number {
   return Math.min(BUTTON_TEXT_MAX, Math.max(BUTTON_TEXT_MIN, s))
 }
 
-/** Estilo del texto interno del botón (span): em = relativo a la letra del propio botón. */
+/** Estilo del texto interno del botón (span). Escala SOLO la letra con
+ * transform: la caja del botón conserva su tamaño, y si la letra crece de más
+ * se sale del cuadro (a propósito: para agrandar todo está «Tamaño»). */
 export function buttonTextStyle(b: { textSize?: number }): React.CSSProperties | undefined {
   const s = buttonTextScale(b)
-  return s === 1 ? undefined : { fontSize: `${s}em` }
+  return s === 1 ? undefined : { display: 'inline-block', transform: `scale(${s})` }
 }

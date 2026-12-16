@@ -8,6 +8,7 @@ import { SelectArea, TextStylesScope, Txt, useEditMode } from '@/components/edit
 import { SideButton, SideField } from '@/components/editable/SelectArea'
 import type { Product3dData } from '@/lib/types'
 
+import { MovableButton } from '@/components/editable/MovableButton'
 import { money, useStore } from './Store'
 
 type MV = HTMLElement & {
@@ -154,9 +155,11 @@ export function Product3d({ data, onChange }: { data: Product3dData; onChange?: 
             </div>
           </div>
 
+          <MovableButton label="Añadir a la cesta" value={data.cartButton} onChange={set && ((b) => set({ cartButton: b }))}>
+            {({ buttonStyle, textStyle }) => (
           <button
             data-reveal
-            style={{ ['--d' as string]: 260 }}
+            style={{ ['--d' as string]: 260, ...buttonStyle }}
             type="button"
             onClick={() =>
               add({ key: `3d-${c.name}-${size}`, name: data.title, detail: `${c.name} · Talla ${size}`, price: data.price, image: '' })
@@ -164,8 +167,10 @@ export function Product3d({ data, onChange }: { data: Product3dData; onChange?: 
             className="group relative mt-8 flex w-full items-center justify-center gap-3 overflow-hidden rounded-[3px] bg-fog py-4 font-mono text-[11.5px] font-medium tracking-[.22em] text-ink uppercase"
           >
             <span className="absolute inset-0 -translate-x-full bg-plum transition-transform duration-500 ease-(--ease-out-soft) group-hover:translate-x-0" />
-            <span className="relative transition-colors group-hover:text-fog">Añadir a la cesta · {money(data.price)}</span>
+            <span className="relative transition-colors group-hover:text-fog"><span style={textStyle}>Añadir a la cesta · {money(data.price)}</span></span>
           </button>
+            )}
+          </MovableButton>
 
           <div className="mt-7 border-t border-fog/10 pt-5 text-[13px] text-mute">
             <Txt k="note" label="Nota de envío" value={data.note} onChange={set && ((v) => set({ note: v }))} />

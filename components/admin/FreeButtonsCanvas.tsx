@@ -384,7 +384,7 @@ function DraggableButton({
           selected ? 'admin-selected' : ''
         } active:cursor-grabbing ${buttonClassName(index)}`}
       >
-        <span style={{ ...colorStyle(button, index), ...buttonTextStyle(button) }}>{button.text || 'Botón'}</span>
+        <span style={colorStyle(button, index)}><span style={buttonTextStyle(button)}>{button.text || 'Botón'}</span></span>
       </div>
     )
   }
@@ -403,7 +403,7 @@ function DraggableButton({
         }}
         className={`admin-selectable whitespace-nowrap ${selected ? 'admin-selected' : ''} ${buttonClassName(index)}`}
       >
-        <span style={{ ...colorStyle(button, index), ...buttonTextStyle(button) }}>{button.text}</span>
+        <span style={colorStyle(button, index)}><span style={buttonTextStyle(button)}>{button.text}</span></span>
       </div>
     )
   }
@@ -417,7 +417,7 @@ function DraggableButton({
       rel={button.hrefType === 'url' ? 'noopener noreferrer' : undefined}
       className={`whitespace-nowrap ${buttonClassName(index)}`}
     >
-      <span style={{ ...colorStyle(button, index), ...buttonTextStyle(button) }}>{button.text}</span>
+      <span style={colorStyle(button, index)}><span style={buttonTextStyle(button)}>{button.text}</span></span>
     </a>
   )
 }

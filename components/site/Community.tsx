@@ -1,5 +1,7 @@
 'use client'
 
+import { hasMoved, MovableButton } from '@/components/editable/MovableButton'
+
 import React, { useEffect, useRef, useState } from 'react'
 
 import { CloudinaryVideo } from '@/components/editable/CloudinaryVideo'
@@ -330,7 +332,7 @@ export function Newsletter({ data, onChange }: { data: NewsletterData; onChange?
             setEmail('')
             toast('Bienvenida a la comunidad · revisa tu correo')
           }}
-          className="mx-auto mb-5 flex max-w-[460px] overflow-hidden rounded-[3px] border border-line bg-[#0B0B0B] transition-[border-color,box-shadow] duration-300 focus-within:border-violet focus-within:shadow-[0_0_0_3px_rgba(167,107,224,.15)]"
+          className={`mx-auto mb-5 flex max-w-[460px] ${hasMoved(data.subscribeButton) ? '' : 'overflow-hidden'} rounded-[3px] border border-line bg-[#0B0B0B] transition-[border-color,box-shadow] duration-300 focus-within:border-violet focus-within:shadow-[0_0_0_3px_rgba(167,107,224,.15)]`}
         >
           <input
             type="email"
@@ -342,15 +344,20 @@ export function Newsletter({ data, onChange }: { data: NewsletterData; onChange?
             aria-label="Correo electrónico"
             className="min-w-0 flex-1 bg-transparent px-4 py-4 text-sm text-fog outline-none placeholder:text-mute"
           />
+          <MovableButton label="Suscribirme" className="flex" value={data.subscribeButton} onChange={set && ((b) => set({ subscribeButton: b }))}>
+            {({ buttonStyle, textStyle }) => (
           <button
             type="submit"
             disabled={done}
+            style={buttonStyle}
             className={`px-6 text-[11px] font-medium tracking-[.09em] whitespace-nowrap uppercase transition-colors duration-300 ${
               done ? 'bg-plum text-fog' : 'bg-fog text-ink hover:bg-plum hover:text-fog'
             }`}
           >
-            {done ? '¡Listo ✓' : 'Suscribirme'}
+            <span style={textStyle}>{done ? '¡Listo ✓' : 'Suscribirme'}</span>
           </button>
+            )}
+          </MovableButton>
         </form>
         <p className="text-xs text-mute">
           Sin spam. Baja cuando quieras. Consulta nuestra{' '}

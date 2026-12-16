@@ -1,5 +1,7 @@
 'use client'
 
+import { hasMoved, MovableButton } from '@/components/editable/MovableButton'
+
 import React, { useState } from 'react'
 
 import { SelectArea, TextStylesScope, Txt, useEditMode } from '@/components/editable/Editable'
@@ -69,7 +71,7 @@ export function Contact({ data, whatsappLink, onChange }: { data: ContactData; w
           <Txt k="body" label="Texto" as="p" className="mx-auto max-w-[520px] text-base leading-[1.7] text-mute" value={data.body} onChange={set && ((v) => set({ body: v }))} />
         </div>
 
-        <div data-reveal className="grid overflow-hidden rounded-md border border-line bg-ink-3 @3xl:grid-cols-2">
+        <div data-reveal className={`grid ${hasMoved(data.sendButton) ? '' : 'overflow-hidden'} rounded-md border border-line bg-ink-3 @3xl:grid-cols-2`}>
           <form
             onSubmit={(e) => {
               e.preventDefault()
@@ -85,14 +87,19 @@ export function Contact({ data, whatsappLink, onChange }: { data: ContactData; w
             {field('email', 'Correo electrónico', 'email', 'juan@email.com', true)}
             {field('phone', 'Teléfono', 'tel', '+593 000 000 000')}
             {field('message', 'Mensaje', 'text', 'Escríbenos tu consulta… ¿qué necesitas?')}
+            <MovableButton label="Enviar por WhatsApp" className="mt-1 flex flex-col" value={data.sendButton} onChange={set && ((b) => set({ sendButton: b }))}>
+              {({ buttonStyle, textStyle }) => (
             <button
               type="submit"
-              className="group relative mt-1 flex items-center justify-center gap-2.5 overflow-hidden rounded-[3px] bg-fog py-4 font-mono text-[11.5px] font-medium tracking-[.22em] text-ink uppercase"
+              style={buttonStyle}
+              className="group relative flex items-center justify-center gap-2.5 overflow-hidden rounded-[3px] bg-fog py-4 font-mono text-[11.5px] font-medium tracking-[.22em] text-ink uppercase"
             >
               <span className="absolute inset-0 translate-y-full bg-plum transition-transform duration-500 ease-(--ease-out-soft) group-hover:translate-y-0" />
-              <span className="relative transition-colors group-hover:text-fog">Enviar por WhatsApp</span>
+              <span className="relative transition-colors group-hover:text-fog"><span style={textStyle}>Enviar por WhatsApp</span></span>
               <span className="relative transition-all group-hover:translate-x-1 group-hover:text-fog">→</span>
             </button>
+              )}
+            </MovableButton>
             <span className="text-xs text-mute">Tu mensaje se copia y se abre WhatsApp para enviarlo.</span>
           </form>
 

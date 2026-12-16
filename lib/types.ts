@@ -109,7 +109,19 @@ export type AboutData = TextStyles & {
   /** Botones arrastrables (opcional: los JSON anteriores no lo traen). */
   buttons?: ButtonRef[]
 }
+/** Botón de acción movible (cesta, suscribirse, WhatsApp): desplazamiento en % de la sección. */
+export type MovableButtonStyle = {
+  desktopX?: number
+  desktopY?: number
+  mobileX?: number
+  mobileY?: number
+  size?: number
+  textSize?: number
+  color?: ThemeColorChoice
+  variant?: 'primary' | 'secondary'
+}
 export type Product3dData = TextStyles & {
+  cartButton?: MovableButtonStyle
   eyebrow: string
   title: string
   price: number
@@ -128,8 +140,9 @@ export type SocialData = TextStyles & {
   videosTitle: string
   videos: { id: string; url: string }[]
 }
-export type NewsletterData = TextStyles & { eyebrow: string; title: string; titleEm: string; body: string }
+export type NewsletterData = TextStyles & { eyebrow: string; title: string; titleEm: string; body: string; subscribeButton?: MovableButtonStyle }
 export type ContactData = TextStyles & {
+  sendButton?: MovableButtonStyle
   eyebrow: string
   title: string
   body: string
