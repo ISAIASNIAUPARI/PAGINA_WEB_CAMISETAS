@@ -35,6 +35,21 @@ export async function commitFiles(files: FileChange[], message: string) {
   if (files.length === 0) {
     throw new Error('No hay cambios que guardar.')
   }
+  // Si la rama avanzó entre leerla y moverla (otro guardado o un push al
+  // mismo tiempo), GitHub responde 422 "not a fast forward". Se reintenta
+  // desde la punta nueva: los archivos son los mismos, solo cambia la base.
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await commitFilesOnce(files, message)
+    } catch (e) {
+      const status = (e as { status?: number })?.status
+      if (status !== 422 || attempt >= 3) throw e
+      await new Promise((r) => setTimeout(r, 400 * attempt))
+    }
+  }
+}
+
+async function commitFilesOnce(files: FileChange[], message: string) {
 
   const { token, owner, repo, branch } = getConfig()
   const octokit = new Octokit({ auth: token })

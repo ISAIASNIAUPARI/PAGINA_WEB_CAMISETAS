@@ -5,7 +5,7 @@ import React, { useEffect, useRef } from 'react'
 import { ButtonsArea } from '@/components/editable/ButtonsArea'
 import { TextStylesScope, Txt, useEditMode } from '@/components/editable/Editable'
 import { heroButtonClass } from '@/components/site/Hero'
-import { buttonSizeStyle, resolveButtonHref } from '@/lib/buttons'
+import { buttonSizeStyle, buttonTextStyle, resolveButtonHref } from '@/lib/buttons'
 import type { AboutData } from '@/lib/types'
 
 /** Párrafo que se "enciende" palabra por palabra a medida que se hace scroll. */
@@ -98,7 +98,7 @@ export function About({ data, onChange }: { data: AboutData; onChange?: (d: Abou
                         className={heroButtonClass(i)}
                         style={buttonSizeStyle(b)}
                       >
-                        {b.text}
+                        <span style={buttonTextStyle(b)}>{b.text}</span>
                         {i === 0 && <span aria-hidden>→</span>}
                       </a>
                     ))}

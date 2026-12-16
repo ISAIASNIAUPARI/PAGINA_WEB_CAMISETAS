@@ -1,6 +1,6 @@
 'use client'
 
-import { buttonScale } from '@/lib/buttons'
+import { buttonScale, buttonTextStyle } from '@/lib/buttons'
 
 import { DndContext, PointerSensor, useDraggable, useSensor, useSensors, type Modifier } from '@dnd-kit/core'
 import { useCallback, useMemo, useRef } from 'react'
@@ -384,7 +384,7 @@ function DraggableButton({
           selected ? 'admin-selected' : ''
         } active:cursor-grabbing ${buttonClassName(index)}`}
       >
-        <span style={colorStyle(button, index)}>{button.text || 'Botón'}</span>
+        <span style={{ ...colorStyle(button, index), ...buttonTextStyle(button) }}>{button.text || 'Botón'}</span>
       </div>
     )
   }
@@ -403,7 +403,7 @@ function DraggableButton({
         }}
         className={`admin-selectable whitespace-nowrap ${selected ? 'admin-selected' : ''} ${buttonClassName(index)}`}
       >
-        <span style={colorStyle(button, index)}>{button.text}</span>
+        <span style={{ ...colorStyle(button, index), ...buttonTextStyle(button) }}>{button.text}</span>
       </div>
     )
   }
@@ -417,7 +417,7 @@ function DraggableButton({
       rel={button.hrefType === 'url' ? 'noopener noreferrer' : undefined}
       className={`whitespace-nowrap ${buttonClassName(index)}`}
     >
-      <span style={colorStyle(button, index)}>{button.text}</span>
+      <span style={{ ...colorStyle(button, index), ...buttonTextStyle(button) }}>{button.text}</span>
     </a>
   )
 }

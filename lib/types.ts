@@ -20,6 +20,8 @@ export type ButtonRef = {
   color?: ThemeColorChoice
   /** Escala del botón (1 = tamaño original). Opcional: sin él se ve igual que antes. */
   size?: number
+  /** Escala solo de la letra del botón (1 = original). */
+  textSize?: number
 }
 
 /**

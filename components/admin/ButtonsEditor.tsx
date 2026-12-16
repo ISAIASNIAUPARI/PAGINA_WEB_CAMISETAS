@@ -11,7 +11,7 @@ import { restrictToParentElement, restrictToVerticalAxis } from '@dnd-kit/modifi
 import { arrayMove, SortableContext, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
 
-import { BUTTON_SIZE_MAX, BUTTON_SIZE_MIN, buttonScale, isSafeHref, newButtonId } from '@/lib/buttons'
+import { BUTTON_SIZE_MAX, BUTTON_SIZE_MIN, BUTTON_TEXT_MAX, BUTTON_TEXT_MIN, buttonScale, buttonTextScale, isSafeHref, newButtonId } from '@/lib/buttons'
 import type { ButtonHrefType, ButtonRef } from '@/lib/types'
 
 import { ColorSwatchPicker } from './ColorSwatchPicker'
@@ -141,6 +141,28 @@ function Row({
           className="w-11 rounded px-1 py-0.5 text-right text-[11px] tabular-nums text-white/70 hover:bg-white/10"
         >
           {Math.round(buttonScale(button) * 100)}%
+        </button>
+      </div>
+
+      <div className="mb-1.5 flex items-center gap-2">
+        <span className="w-12 text-[11px] text-white/50">Letra</span>
+        <input
+          type="range"
+          min={BUTTON_TEXT_MIN}
+          max={BUTTON_TEXT_MAX}
+          step={0.05}
+          value={buttonTextScale(button)}
+          onChange={(e) => onChange({ ...button, textSize: Number(e.target.value) })}
+          aria-label="Tamaño de letra del botón"
+          className="h-1 flex-1 cursor-pointer accent-admin-highlight"
+        />
+        <button
+          type="button"
+          onClick={() => onChange({ ...button, textSize: undefined })}
+          title="Volver al tamaño de letra original"
+          className="w-11 rounded px-1 py-0.5 text-right text-[11px] tabular-nums text-white/70 hover:bg-white/10"
+        >
+          {Math.round(buttonTextScale(button) * 100)}%
         </button>
       </div>
 

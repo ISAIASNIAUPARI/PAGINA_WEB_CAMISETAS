@@ -6,7 +6,7 @@ import { ColorSwatchPicker } from '@/components/admin/ColorSwatchPicker'
 import { ButtonsArea } from '@/components/editable/ButtonsArea'
 import { EditableImage } from '@/components/editable/EditableImage'
 import { EditableText } from '@/components/editable/EditableText'
-import { buttonSizeStyle, resolveButtonHref, themeColorVar } from '@/lib/buttons'
+import { buttonSizeStyle, buttonTextStyle, resolveButtonHref, themeColorVar } from '@/lib/buttons'
 import { textColorProps, textSizeProps } from '@/lib/text-colors'
 import type { CtaBannerData, TextColors } from '@/lib/types'
 
@@ -102,7 +102,7 @@ export function CtaBanner({
                       className={ctaButtonClass(i)}
                       style={{ ...(i === 0 ? { background: 'var(--color-primary)' } : { borderColor: 'var(--color-primary)', color: hasImage ? '#fff' : 'var(--color-primary)' }), ...buttonSizeStyle(b) }}
                     >
-                      {b.text}
+                      <span style={buttonTextStyle(b)}>{b.text}</span>
                     </a>
                   ))}
                 </>

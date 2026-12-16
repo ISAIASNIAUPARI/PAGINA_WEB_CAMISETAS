@@ -47,3 +47,18 @@ export function buttonSizeStyle(b: { size?: number }): React.CSSProperties | und
   const s = buttonScale(b)
   return s === 1 ? undefined : { zoom: s }
 }
+
+export const BUTTON_TEXT_MIN = 0.7
+export const BUTTON_TEXT_MAX = 1.8
+
+/** Escala de la letra de un botón, acotada; 1 si no tiene. */
+export function buttonTextScale(b: { textSize?: number }): number {
+  const s = b.textSize ?? 1
+  return Math.min(BUTTON_TEXT_MAX, Math.max(BUTTON_TEXT_MIN, s))
+}
+
+/** Estilo del texto interno del botón (span): em = relativo a la letra del propio botón. */
+export function buttonTextStyle(b: { textSize?: number }): React.CSSProperties | undefined {
+  const s = buttonTextScale(b)
+  return s === 1 ? undefined : { fontSize: `${s}em` }
+}
