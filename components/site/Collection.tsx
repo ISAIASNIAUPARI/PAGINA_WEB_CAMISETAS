@@ -96,7 +96,11 @@ function ProductCard({
             <Txt k={k('colorName')} label="Nombre del color" value={p.colorName} onChange={set && ((v) => set({ colorName: v }))} />
           </span>
         </div>
-        <span className="pt-4 font-mono text-[13px] text-fog">{money(p.price)}</span>
+        <SelectArea label={`Precio — ${p.name}`} className="pt-4" controls={() => (
+          <SideField label="Precio (USD)" type="number" value={p.price} onChange={(v) => set?.({ price: Number(v) || 0 })} />
+        )}>
+          <span className={`${edit ? '' : 'pt-4 '}font-mono text-[13px] text-fog`}>{money(p.price)}</span>
+        </SelectArea>
       </div>
     </article>
   )
