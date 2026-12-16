@@ -135,11 +135,14 @@ export default function ButtonsEditor({
   buttons,
   onChange,
   onClose,
+  embedded,
 }: {
   sectionLabel: string
   buttons: ButtonRef[]
   onChange: (next: ButtonRef[]) => void
   onClose: () => void
+  /** Dentro del sidebar de edición (en vez de ventana flotante). */
+  embedded?: boolean
 }) {
   const { layout } = useEdit()
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 4 } }))
@@ -158,17 +161,25 @@ export default function ButtonsEditor({
   }
 
   return (
-    <div className="fixed right-4 top-20 z-[900] flex max-h-[calc(100vh-6rem)] w-[280px] max-w-[90vw] flex-col rounded-xl bg-admin-sidebar p-3 text-white shadow-2xl ring-1 ring-white/10">
+    <div
+      className={
+        embedded
+          ? 'flex flex-col text-white'
+          : 'fixed right-4 top-20 z-[900] flex max-h-[calc(100vh-6rem)] w-[280px] max-w-[90vw] flex-col rounded-xl bg-admin-sidebar p-3 text-white shadow-2xl ring-1 ring-white/10'
+      }
+    >
       <div className="mb-1 flex items-center justify-between">
         <h4 className="text-xs font-semibold uppercase tracking-wide text-white/90">
           Botones de «{sectionLabel}» ({buttons.length}/{MAX_BUTTONS})
         </h4>
-        <button type="button" onClick={onClose} className="rounded px-1.5 text-white/60 hover:bg-white/10">
-          ×
-        </button>
+        {!embedded && (
+          <button type="button" onClick={onClose} className="rounded px-1.5 text-white/60 hover:bg-white/10">
+            ×
+          </button>
+        )}
       </div>
       <p className="mb-3 text-[11px] leading-snug text-white/50">
-        Arrastra un botón en la vista previa de arriba para moverlo libremente.
+        Arrastra un botón en la vista previa para moverlo libremente.
       </p>
 
       <DndContext
@@ -185,7 +196,7 @@ export default function ButtonsEditor({
         }}
       >
         <SortableContext items={buttons.map((b) => b.id)} strategy={verticalListSortingStrategy}>
-          <div className="flex flex-1 flex-col gap-2 overflow-y-auto">
+          <div className={`flex flex-1 flex-col gap-2 ${embedded ? '' : 'overflow-y-auto'}`}>
             {buttons.map((b, i) => (
               <Row
                 key={b.id}

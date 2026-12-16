@@ -7,6 +7,7 @@ import { createPortal } from 'react-dom'
 import { usePreviewReadOnly, useSelectionOptional } from '@/components/admin/Selection'
 
 import { useIsMobileView } from '@/components/admin/useIsMobileView'
+import { newButtonId } from '@/lib/buttons'
 import type { ButtonRef } from '@/lib/types'
 
 const FreeButtonsCanvas = dynamic(() => import('@/components/admin/FreeButtonsCanvas'), { ssr: false })
@@ -67,23 +68,45 @@ export function ButtonsArea({
   // que el preview no ejecute nada solo.
   const canDrag = !!edit
 
+  // El editor vive dentro del sidebar: se porta a este hueco, que el sidebar
+  // pinta mientras la zona está seleccionada. Al ser un portal sigue siendo
+  // parte de este árbol, así que siempre ve los botones actuales.
+  const [slot, setSlot] = useState<HTMLElement | null>(null)
+  useEffect(() => {
+    setSlot(selected ? document.getElementById(`admin-buttons-slot-${id}`) : null)
+  }, [selected, id])
+
+  /** Destello verde sobre un botón recién creado, para ubicarlo al instante. */
+  function flashButton(btnId: string) {
+    window.setTimeout(() => {
+      const el = document.querySelector<HTMLElement>(`[data-btn-id="${btnId}"]`)
+      if (!el) return
+      el.scrollIntoView({ block: 'center', behavior: 'smooth' })
+      el.classList.remove('admin-btn-flash')
+      void el.offsetWidth
+      el.classList.add('admin-btn-flash')
+      window.setTimeout(() => el.classList.remove('admin-btn-flash'), 2400)
+    }, 80)
+  }
+
+  function handleChange(next: ButtonRef[]) {
+    const known = new Set(buttons.map((b) => b.id))
+    const added = next.find((b) => !known.has(b.id))
+    onChange?.(next)
+    if (added) flashButton(added.id)
+  }
+
+  function addFirstButton() {
+    if (readOnly && selection) selectArea()
+    else setEditorOpen(true)
+    handleChange([...buttons, { id: newButtonId(), text: 'Nuevo botón', href: '', hrefType: 'anchor' }])
+  }
+
   function selectArea() {
     selection?.select(
       { id, kind: 'buttons', label: `Botones — ${sectionLabel}` },
       {
-        renderControls: () => (
-          <div className="flex flex-col gap-2">
-            <p className="admin-sidebar-sublabel">Arrastra los botones en la vista previa para moverlos.</p>
-            <button
-              type="button"
-              onClick={() => setEditorOpen(true)}
-              className="admin-sidebar-step"
-              style={{ flex: '0 0 auto', padding: '7px 10px' }}
-            >
-              Editar botones
-            </button>
-          </div>
-        ),
+        renderControls: () => <div id={`admin-buttons-slot-${id}`} />,
       }
     )
   }
@@ -104,7 +127,7 @@ export function ButtonsArea({
               edit={canDrag}
               xKey={xKey}
               yKey={yKey}
-              onChange={(next) => onChange?.(next)}
+              onChange={handleChange}
               buttonClassName={buttonClassName}
               onSelect={edit && readOnly ? selectArea : undefined}
               selected={selected}
@@ -118,7 +141,11 @@ export function ButtonsArea({
       {edit && !buttons.length && (
         <button
           type="button"
-          onClick={() => setEditorOpen(true)}
+          onClick={(e) => {
+            e.preventDefault()
+            e.stopPropagation()
+            addFirstButton()
+          }}
           className="relative z-10 rounded-md border border-dashed border-admin-highlight/70 bg-admin-sidebar/70 px-4 py-2.5 text-xs font-medium tracking-wide text-white backdrop-blur-sm transition-colors hover:bg-admin-sidebar"
         >
           + Añadir botón
@@ -135,11 +162,22 @@ export function ButtonsArea({
         </button>
       )}
 
-      {editorOpen && (
+      {slot &&
+        createPortal(
+          // Un portal propaga los eventos de React por SU árbol: sin este corte,
+          // cada clic en el editor llegaba al onClick del preview y cerraba el
+          // sidebar.
+          <div onClick={(e) => e.stopPropagation()}>
+            <ButtonsEditor embedded sectionLabel={sectionLabel} buttons={buttons} onChange={handleChange} onClose={() => selection?.clear()} />
+          </div>,
+          slot
+        )}
+
+      {editorOpen && !slot && (
         <ButtonsEditor
           sectionLabel={sectionLabel}
           buttons={buttons}
-          onChange={(next) => onChange?.(next)}
+          onChange={handleChange}
           onClose={() => setEditorOpen(false)}
         />
       )}

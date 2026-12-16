@@ -213,3 +213,16 @@
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
 }
 .admin-preview { background: #050505; }
+
+/* Destello verde sobre un botón recién añadido: tres pulsos para ubicarlo. */
+@keyframes admin-btn-flash {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-admin-accent) 85%, transparent); outline-color: var(--color-admin-accent); }
+  70% { box-shadow: 0 0 0 16px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+.admin-btn-flash {
+  outline: 2px solid var(--color-admin-accent) !important;
+  outline-offset: 3px;
+  animation: admin-btn-flash 0.8s ease-out 3;
+}
+@media (prefers-reduced-motion: reduce) { .admin-btn-flash { animation: none; } }
