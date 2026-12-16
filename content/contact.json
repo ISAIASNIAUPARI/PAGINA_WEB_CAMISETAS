@@ -6,5 +6,11 @@
   "whatsapp": "+1 000 000 0000",
   "email": "hola@formastudio.com",
   "hours": "Lunes a sábado, 10:00 – 19:00",
-  "mapQuery": "Coworking La Floresta, Avenida La Coruña E12-148 y Valladolid, 170525 Quito"
+  "mapQuery": "Coworking La Floresta, Avenida La Coruña E12-148 y Valladolid, 170525 Quito",
+  "sendButton": {
+    "desktopX": 0,
+    "desktopY": 0,
+    "textSize": 1.2,
+    "size": 1.05
+  }
 }

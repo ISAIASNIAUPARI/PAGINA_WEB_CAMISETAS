@@ -2,5 +2,12 @@
   "eyebrow": "Únete a la comunidad",
   "title": "Las piezas que llegan,",
   "titleEm": "las primeras en saberlo.",
-  "body": "Suscríbete y recibe acceso anticipado a nuevos colores, ediciones limitadas y descuentos exclusivos para la comunidad LAMS. Sin ruido — solo lo que importa."
+  "body": "Suscríbete y recibe acceso anticipado a nuevos colores, ediciones limitadas y descuentos exclusivos para la comunidad LAMS. Sin ruido — solo lo que importa.",
+  "subscribeButton": {
+    "desktopX": 0,
+    "desktopY": 0,
+    "size": 0.9,
+    "textSize": 1.1,
+    "variant": "primary"
+  }
 }
