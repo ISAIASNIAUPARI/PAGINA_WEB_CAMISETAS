@@ -58,4 +58,4 @@ Los repos de esos dos proyectos anteriores ya no existen; todo su aprendizaje qu
 
 ### Colores del panel
 
-Los colores del panel viven solos en `app/admin-colors.css` (tokens `admin-*`), separados de los de la web. Cambiarlos no afecta la tienda ni el "Personalizar tema". Paleta actual: blanco hueso `#F4F5F2`, azul grisáceo `#DFEAF2`, azul profundo `#102A43`, azul eléctrico `#287FFA`, cian `#45CFE0`; el verde `#1F8A5B` se conserva como confirmación de cambios.
+Los colores del panel viven solos en `app/admin-colors.css` (tokens `admin-*`), separados de los de la web. Cambiarlos no afecta la tienda ni el "Personalizar tema". Paleta actual (marca Arte Creativo, anuncios aprobados): celeste `#E8F1FD`, líneas `#DBE9FB`, azul marino `#062A52`, azul `#0B62C4`, dorado `#FFB619`; el verde `#1F8A5B` se conserva como confirmación de cambios.
