@@ -19,7 +19,7 @@
     },
     {
       "id": "p-noche",
-      "name": "Noche atlántica",
+      "name": "Noche oceánica",
       "code": "FR-014",
       "category": "Camisetas",
       "colorName": "Azul marino",
@@ -111,9 +111,20 @@
       "price": 36,
       "chip": "",
       "image": {
-        "url": "/images/gris-piedra.webp",
+        "url": "https://res.cloudinary.com/foewxv45/image/upload/f_auto,q_auto/v1797457570/lams-studio/lls16ytbpdtqydyl8lkr",
         "alt": "Gris piedra"
       }
     }
-  ]
+  ],
+  "textColors": {
+    "products.p-noche.name": "accent"
+  },
+  "textSizes": {
+    "products.p-noche.name": {
+      "d": 18
+    }
+  },
+  "textWeights": {
+    "products.p-noche.name": 700
+  }
 }

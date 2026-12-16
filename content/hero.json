@@ -8,22 +8,23 @@
   "buttons": [
     {
       "id": "btn-hero-1",
-      "text": "Ver la colección",
+      "text": "colección",
       "href": "#coleccion",
       "hrefType": "anchor",
-      "desktopX": 13.6,
-      "desktopY": 83.5,
+      "desktopX": 19.26399262889886,
+      "desktopY": 84.31523538239591,
       "mobileX": 36.5,
       "mobileY": 49.1,
-      "size": 1.4
+      "size": 1.1,
+      "textSize": 1
     },
     {
       "id": "btn-hero-2",
       "text": "Nuestra historia",
       "href": "#nosotros",
       "hrefType": "anchor",
-      "desktopX": 28.1,
-      "desktopY": 83.5,
+      "desktopX": 63.304567078972404,
+      "desktopY": 83.49862213494826,
       "mobileX": 20.6,
       "mobileY": 54.7
     },
@@ -99,7 +100,6 @@
     }
   ],
   "textColors": {
-    "line2": "primary",
     "line3": "secondary"
   },
   "textWeights": {
