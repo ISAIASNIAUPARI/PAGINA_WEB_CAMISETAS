@@ -1,5 +1,7 @@
 'use client'
 
+import { buttonScale } from '@/lib/buttons'
+
 import { DndContext, PointerSensor, useDraggable, useSensor, useSensors, type Modifier } from '@dnd-kit/core'
 import { useCallback, useMemo, useRef } from 'react'
 
@@ -347,8 +349,8 @@ function DraggableButton({
     left: `${x}%`,
     top: `${y}%`,
     transform: transform
-      ? `translate3d(${transform.x}px, ${transform.y}px, 0) translate(-50%, -50%)`
-      : 'translate(-50%, -50%)',
+      ? `translate3d(${transform.x}px, ${transform.y}px, 0) translate(-50%, -50%) scale(${buttonScale(button)})`
+      : `translate(-50%, -50%) scale(${buttonScale(button)})`,
     pointerEvents: 'auto',
     zIndex: isDragging ? 50 : 1,
     // El CSS del sitio trae `transition: all .3s ease` en los botones (para el

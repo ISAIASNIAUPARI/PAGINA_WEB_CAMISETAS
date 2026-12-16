@@ -18,6 +18,8 @@ export type ButtonRef = {
   mobileX?: number
   mobileY?: number
   color?: ThemeColorChoice
+  /** Escala del botón (1 = tamaño original). Opcional: sin él se ve igual que antes. */
+  size?: number
 }
 
 /**

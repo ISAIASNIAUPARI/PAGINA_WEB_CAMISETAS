@@ -8,7 +8,7 @@ import { EditableImage } from '@/components/editable/EditableImage'
 import { Img, SelectArea, TextStylesScope, Txt, useEditMode } from '@/components/editable/Editable'
 import { SideButton } from '@/components/editable/SelectArea'
 import { useTilt } from '@/components/motion'
-import { newButtonId, resolveButtonHref } from '@/lib/buttons'
+import { buttonSizeStyle, newButtonId, resolveButtonHref } from '@/lib/buttons'
 import type { HeroData, HeroSlide } from '@/lib/types'
 
 import { money, useStore } from './Store'
@@ -178,6 +178,7 @@ export function Hero({ data, onChange }: { data: HeroData; onChange?: (d: HeroDa
                       target={b.hrefType === 'url' ? '_blank' : undefined}
                       rel={b.hrefType === 'url' ? 'noopener noreferrer' : undefined}
                       className={heroButtonClass(i)}
+                      style={buttonSizeStyle(b)}
                     >
                       {b.text}
                       {i === 0 && <span aria-hidden>→</span>}

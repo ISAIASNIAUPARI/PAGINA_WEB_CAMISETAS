@@ -1,3 +1,4 @@
+import type React from 'react'
 import type { ButtonRef, ThemeColorChoice } from '@/lib/types'
 
 /** Construye el link real a partir de hrefType + href guardado. */
@@ -29,4 +30,20 @@ export function newButtonId(): string {
 export function themeColorVar(choice: ThemeColorChoice | undefined | null): string | undefined {
   if (!choice) return undefined
   return `var(--color-${choice})`
+}
+
+export const BUTTON_SIZE_MIN = 0.6
+export const BUTTON_SIZE_MAX = 1.8
+
+/** Escala guardada de un botón, acotada; 1 si no tiene. */
+export function buttonScale(b: { size?: number }): number {
+  const s = b.size ?? 1
+  return Math.min(BUTTON_SIZE_MAX, Math.max(BUTTON_SIZE_MIN, s))
+}
+
+/** Estilo para botones en fila (sitio sin posiciones libres): `zoom` sí
+ * ocupa espacio, así los botones agrandados no se montan entre sí. */
+export function buttonSizeStyle(b: { size?: number }): React.CSSProperties | undefined {
+  const s = buttonScale(b)
+  return s === 1 ? undefined : { zoom: s }
 }

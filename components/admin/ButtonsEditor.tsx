@@ -11,7 +11,7 @@ import { restrictToParentElement, restrictToVerticalAxis } from '@dnd-kit/modifi
 import { arrayMove, SortableContext, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
 
-import { isSafeHref, newButtonId } from '@/lib/buttons'
+import { BUTTON_SIZE_MAX, BUTTON_SIZE_MIN, buttonScale, isSafeHref, newButtonId } from '@/lib/buttons'
 import type { ButtonHrefType, ButtonRef } from '@/lib/types'
 
 import { ColorSwatchPicker } from './ColorSwatchPicker'
@@ -121,6 +121,28 @@ function Row({
           className="mb-1.5 w-full rounded border border-white/15 bg-white/10 px-2 py-1 text-sm text-white placeholder:text-white/40"
         />
       )}
+
+      <div className="mb-1.5 flex items-center gap-2">
+        <span className="w-12 text-[11px] text-white/50">Tamaño</span>
+        <input
+          type="range"
+          min={BUTTON_SIZE_MIN}
+          max={BUTTON_SIZE_MAX}
+          step={0.05}
+          value={buttonScale(button)}
+          onChange={(e) => onChange({ ...button, size: Number(e.target.value) })}
+          aria-label="Tamaño del botón"
+          className="h-1 flex-1 cursor-pointer accent-admin-highlight"
+        />
+        <button
+          type="button"
+          onClick={() => onChange({ ...button, size: undefined })}
+          title="Volver al tamaño original"
+          className="w-11 rounded px-1 py-0.5 text-right text-[11px] tabular-nums text-white/70 hover:bg-white/10"
+        >
+          {Math.round(buttonScale(button) * 100)}%
+        </button>
+      </div>
 
       <div className="flex items-center justify-between">
         <span className="text-[11px] text-white/50">Color</span>
