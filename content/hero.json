@@ -25,6 +25,14 @@
       "desktopY": 83.5,
       "mobileX": 20.6,
       "mobileY": 54.7
+    },
+    {
+      "id": "7a7d644b-4d4a-41e9-99c9-f132bd9bbed5",
+      "text": "Nuevo botón",
+      "href": "",
+      "hrefType": "anchor",
+      "desktopX": 39.16885996702303,
+      "desktopY": 83.4989423813734
     }
   ],
   "slides": [
