@@ -80,7 +80,7 @@ export function ButtonsArea({
               className="admin-sidebar-step"
               style={{ flex: '0 0 auto', padding: '7px 10px' }}
             >
-              ✏️ Editar botones
+              Editar botones
             </button>
           </div>
         ),
@@ -113,13 +113,25 @@ export function ButtonsArea({
           )
         : !canvasActive && staticRender()}
 
+      {/* Sin botones todavía: el canvas queda vacío y no habría nada que
+          seleccionar. Este marcador abre el editor para crear el primero. */}
+      {edit && !buttons.length && (
+        <button
+          type="button"
+          onClick={() => setEditorOpen(true)}
+          className="relative z-10 rounded-md border border-dashed border-admin-highlight/70 bg-admin-sidebar/70 px-4 py-2.5 text-xs font-medium tracking-wide text-white backdrop-blur-sm transition-colors hover:bg-admin-sidebar"
+        >
+          + Añadir botón
+        </button>
+      )}
+
       {canDrag && !readOnly && (
         <button
           type="button"
           onClick={() => setEditorOpen(true)}
           className="relative z-10 mt-2 block rounded bg-black/60 px-2 py-1 text-[11px] text-white hover:bg-black/75"
         >
-          ✏️ Editar botones
+          Editar botones
         </button>
       )}
 

@@ -97,7 +97,14 @@ export type Product = {
   image: ImageRef
 }
 export type CollectionData = TextStyles & { eyebrow: string; title: string; titleEm: string; products: Product[] }
-export type AboutData = TextStyles & { title: string; titleEm: string; body: string; values: { id: string; n: string; name: string; desc: string }[] }
+export type AboutData = TextStyles & {
+  title: string
+  titleEm: string
+  body: string
+  values: { id: string; n: string; name: string; desc: string }[]
+  /** Botones arrastrables (opcional: los JSON anteriores no lo traen). */
+  buttons?: ButtonRef[]
+}
 export type Product3dData = TextStyles & {
   eyebrow: string
   title: string

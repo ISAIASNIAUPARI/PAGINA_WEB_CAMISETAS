@@ -2,7 +2,10 @@
 
 import React, { useEffect, useRef } from 'react'
 
+import { ButtonsArea } from '@/components/editable/ButtonsArea'
 import { TextStylesScope, Txt, useEditMode } from '@/components/editable/Editable'
+import { heroButtonClass } from '@/components/site/Hero'
+import { resolveButtonHref } from '@/lib/buttons'
 import type { AboutData } from '@/lib/types'
 
 /** Párrafo que se "enciende" palabra por palabra a medida que se hace scroll. */
@@ -45,12 +48,15 @@ function ScrollLit({ text }: { text: string }) {
 export function About({ data, onChange }: { data: AboutData; onChange?: (d: AboutData) => void }) {
   const set = onChange ? (patch: Partial<AboutData>) => onChange({ ...data, ...patch }) : undefined
   const edit = useEditMode()
+  const sectionRef = useRef<HTMLElement>(null)
+  const buttons = data.buttons ?? []
 
   return (
     <TextStylesScope styles={data} patch={set && ((st) => set(st))}>
     <section
+      ref={sectionRef}
       id="nosotros"
-      className="scroll-mt-24 bg-ink-2 px-[clamp(20px,5cqw,80px)] py-[clamp(64px,10cqw,120px)] [background:radial-gradient(1000px_600px_at_15%_-10%,rgba(75,19,102,.3),transparent_60%),radial-gradient(800px_500px_at_100%_40%,rgba(45,10,58,.3),transparent_60%),#0a0a0c]"
+      className="relative scroll-mt-24 bg-ink-2 px-[clamp(20px,5cqw,80px)] py-[clamp(64px,10cqw,120px)] [background:radial-gradient(1000px_600px_at_15%_-10%,rgba(75,19,102,.3),transparent_60%),radial-gradient(800px_500px_at_100%_40%,rgba(45,10,58,.3),transparent_60%),#0a0a0c]"
     >
       <div className="mb-[clamp(56px,8cqw,96px)] grid gap-10 @5xl:grid-cols-[1fr_1.1fr] @5xl:gap-20">
         <h2 className="text-[clamp(38px,4.8cqw,76px)] leading-[1.02] font-normal tracking-[-.035em] text-snow">
@@ -71,6 +77,34 @@ export function About({ data, onChange }: { data: AboutData; onChange?: (d: Abou
             <Txt k="body" label="Texto" as="p" className="text-[clamp(22px,2.6cqw,36px)] leading-[1.3] text-snow" value={data.body} onChange={(v) => set({ body: v })} />
           ) : (
             <ScrollLit text={data.body} />
+          )}
+          {(buttons.length > 0 || edit) && (
+            <div className="mt-10 flex min-h-[52px] flex-wrap items-center gap-6">
+              <ButtonsArea
+                sectionLabel="Nosotros"
+                sectionRef={sectionRef}
+                buttons={buttons}
+                edit={edit}
+                buttonClassName={heroButtonClass}
+                onChange={(next) => set?.({ buttons: next })}
+                staticRender={() => (
+                  <>
+                    {buttons.map((b, i) => (
+                      <a
+                        key={b.id}
+                        href={resolveButtonHref(b)}
+                        target={b.hrefType === 'url' ? '_blank' : undefined}
+                        rel={b.hrefType === 'url' ? 'noopener noreferrer' : undefined}
+                        className={heroButtonClass(i)}
+                      >
+                        {b.text}
+                        {i === 0 && <span aria-hidden>→</span>}
+                      </a>
+                    ))}
+                  </>
+                )}
+              />
+            </div>
           )}
         </div>
       </div>
