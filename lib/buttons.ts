@@ -64,3 +64,11 @@ export function buttonTextStyle(b: { textSize?: number }): React.CSSProperties |
   const s = buttonTextScale(b)
   return s === 1 ? undefined : { display: 'inline-block', transform: `scale(${s})` }
 }
+
+/** Color elegido en el panel, aplicado al BOTÓN entero (fondo y borde), no
+ * solo al texto. Primario: relleno con letra blanca; secundario: borde y letra. */
+export function buttonColorStyle(b: { color?: ThemeColorChoice }, index: number): React.CSSProperties | undefined {
+  const v = themeColorVar(b.color)
+  if (!v) return undefined
+  return index === 0 ? { background: v, borderColor: v, color: '#fff' } : { borderColor: v, color: v }
+}

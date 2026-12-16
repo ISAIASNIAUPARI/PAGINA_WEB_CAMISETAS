@@ -1,11 +1,11 @@
 'use client'
 
-import { buttonScale, buttonTextStyle } from '@/lib/buttons'
+import { buttonColorStyle, buttonScale, buttonTextStyle } from '@/lib/buttons'
 
 import { DndContext, PointerSensor, useDraggable, useSensor, useSensors, type Modifier } from '@dnd-kit/core'
 import { useCallback, useMemo, useRef } from 'react'
 
-import { resolveButtonHref, themeColorVar } from '@/lib/buttons'
+import { resolveButtonHref } from '@/lib/buttons'
 import type { ButtonRef } from '@/lib/types'
 
 type XKey = 'desktopX' | 'mobileX'
@@ -34,11 +34,6 @@ function defaultPos(i: number) {
   return { x: 10 + i * 25, y: 80 }
 }
 
-function colorStyle(button: ButtonRef, index: number): React.CSSProperties | undefined {
-  const v = themeColorVar(button.color)
-  if (!v) return undefined
-  return index === 0 ? { background: v, borderColor: v, color: '#fff' } : { borderColor: v, color: v }
-}
 
 function guideEq(a: Guide | null, b: Guide | null) {
   return a === b || (a !== null && b !== null && a.pos === b.pos && a.from === b.from && a.to === b.to)
@@ -352,6 +347,7 @@ function DraggableButton({
       ? `translate3d(${transform.x}px, ${transform.y}px, 0) translate(-50%, -50%) scale(${buttonScale(button)})`
       : `translate(-50%, -50%) scale(${buttonScale(button)})`,
     pointerEvents: 'auto',
+    ...buttonColorStyle(button, index),
     zIndex: isDragging ? 50 : 1,
     // El CSS del sitio trae `transition: all .3s ease` en los botones (para el
     // hover). Como dnd-kit los mueve con `transform`, esa transición animaba
@@ -384,7 +380,7 @@ function DraggableButton({
           selected ? 'admin-selected' : ''
         } active:cursor-grabbing ${buttonClassName(index)}`}
       >
-        <span style={colorStyle(button, index)}><span style={buttonTextStyle(button)}>{button.text || 'Botón'}</span></span>
+        <span style={buttonTextStyle(button)}>{button.text || 'Botón'}</span>
       </div>
     )
   }
@@ -403,7 +399,7 @@ function DraggableButton({
         }}
         className={`admin-selectable whitespace-nowrap ${selected ? 'admin-selected' : ''} ${buttonClassName(index)}`}
       >
-        <span style={colorStyle(button, index)}><span style={buttonTextStyle(button)}>{button.text}</span></span>
+        <span style={buttonTextStyle(button)}>{button.text}</span>
       </div>
     )
   }
@@ -417,7 +413,7 @@ function DraggableButton({
       rel={button.hrefType === 'url' ? 'noopener noreferrer' : undefined}
       className={`whitespace-nowrap ${buttonClassName(index)}`}
     >
-      <span style={colorStyle(button, index)}><span style={buttonTextStyle(button)}>{button.text}</span></span>
+      <span style={buttonTextStyle(button)}>{button.text}</span>
     </a>
   )
 }
