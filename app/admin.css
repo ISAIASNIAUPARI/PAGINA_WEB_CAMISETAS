@@ -62,7 +62,7 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: #1c1c1a;
+  background: var(--color-admin-sidebar);
   color: #fff;
   border-right: 1px solid rgba(255, 255, 255, 0.12);
 }
@@ -118,8 +118,8 @@
 /* Sin emojis ni iconos flotando: solo un realce al pasar el mouse, y un
    outline firme del color primario del tema cuando está seleccionado. */
 .admin-selectable { cursor: pointer; outline: 2px solid transparent; outline-offset: 2px; transition: outline-color 0.12s ease; }
-.admin-selectable:hover { outline-color: color-mix(in srgb, var(--color-primary) 60%, transparent); }
-.admin-selected, .admin-selected:hover { outline-color: var(--color-primary); }
+.admin-selectable:hover { outline-color: color-mix(in srgb, var(--color-admin-highlight) 70%, transparent); }
+.admin-selected, .admin-selected:hover { outline-color: var(--color-admin-primary); }
 
 /* ---- controles de tamaño y grosor del sidebar ---- */
 .admin-sidebar-rowlabel { display: block; font-size: 11px; color: rgba(255, 255, 255, 0.55); margin-bottom: 4px; }

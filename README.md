@@ -45,3 +45,17 @@ npm run dev   # abrir http://localhost:3000 (no 127.0.0.1)
 - **Guardar** crea un commit con los `content/*.json` cambiados → Vercel redespliega solo en ~1 minuto.
 
 Las imágenes que se suben desde el panel se comprimen en el navegador y van a Cloudinary; videos y modelos 3D suben directo navegador → Cloudinary (sin pasar por el límite de 4.5 MB de Vercel).
+
+## Origen del panel (Webcraft)
+
+El panel `/admin` de este repo es la versión más completa del sistema Webcraft, construido en tres etapas:
+
+1. **Nieve Artesanal** (agosto 2026): primer panel. Edición en línea estilo Wix, guardado por commit a GitHub y medios en Cloudinary. Definió el comportamiento de las fases B, C y D.
+2. **La Gloria Familia Unida** (septiembre 2026): primer proyecto con el protocolo unificado en Next.js + Tailwind. Sumó organizar secciones, plantillas, punto focal, tema de 3 colores y vista móvil.
+3. **LAMS STUDIO** (este repo): fase E completa (barra superior + sidebar de edición + preview de solo lectura), color y tamaño por texto, botones libres en la portada, visor 3D editable, WhatsApp y chat n8n configurables.
+
+Los repos de esos dos proyectos anteriores ya no existen; todo su aprendizaje quedó en este código.
+
+### Colores del panel
+
+Los colores del panel viven solos en `app/admin-colors.css` (tokens `admin-*`), separados de los de la web. Cambiarlos no afecta la tienda ni el "Personalizar tema". Paleta actual: blanco hueso `#F4F5F2`, azul grisáceo `#DFEAF2`, azul profundo `#102A43`, azul eléctrico `#287FFA`, cian `#45CFE0`; el verde `#1F8A5B` se conserva como confirmación de cambios.
