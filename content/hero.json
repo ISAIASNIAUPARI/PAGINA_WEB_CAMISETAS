@@ -13,22 +13,10 @@
       "hrefType": "anchor",
       "desktopX": 18.739742254378594,
       "desktopY": 83.49801008026836,
-      "mobileX": 36.5,
-      "mobileY": 49.1,
+      "mobileX": 26.796103823054434,
+      "mobileY": 49.09666421335119,
       "size": 1.05,
       "textSize": 0.95
-    },
-    {
-      "id": "btn-hero-2",
-      "text": "Nuestra historia",
-      "href": "#nosotros",
-      "hrefType": "anchor",
-      "desktopX": 33.638808141133595,
-      "desktopY": 83.49801008026836,
-      "mobileX": 20.6,
-      "mobileY": 54.7,
-      "size": 1.4,
-      "textSize": 1.05
     },
     {
       "id": "7a7d644b-4d4a-41e9-99c9-f132bd9bbed5",
@@ -38,7 +26,9 @@
       "desktopX": 48.23066548516048,
       "desktopY": 83.49801064492769,
       "size": 1.45,
-      "textSize": 1.05
+      "textSize": 0.85,
+      "mobileX": 71.12302076370321,
+      "mobileY": 49.09782159231678
     }
   ],
   "slides": [
