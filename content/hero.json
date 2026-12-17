@@ -11,11 +11,11 @@
       "text": " colección",
       "href": "#coleccion",
       "hrefType": "anchor",
-      "desktopX": 18.084434285831296,
-      "desktopY": 83.49801073903758,
+      "desktopX": 18.739742254378594,
+      "desktopY": 83.49801008026836,
       "mobileX": 36.5,
       "mobileY": 49.1,
-      "size": 1.1,
+      "size": 1.05,
       "textSize": 0.95
     },
     {
@@ -23,8 +23,8 @@
       "text": "Nuestra historia",
       "href": "#nosotros",
       "hrefType": "anchor",
-      "desktopX": 35.801321437577855,
-      "desktopY": 83.49801064492769,
+      "desktopX": 33.638808141133595,
+      "desktopY": 83.49801008026836,
       "mobileX": 20.6,
       "mobileY": 54.7,
       "size": 1.4,
@@ -32,11 +32,13 @@
     },
     {
       "id": "7a7d644b-4d4a-41e9-99c9-f132bd9bbed5",
-      "text": "Nuevo botón",
-      "href": "",
+      "text": "Comentarios",
+      "href": "#testimonials",
       "hrefType": "anchor",
-      "desktopX": 52.143956816333194,
-      "desktopY": 82.81057789961905
+      "desktopX": 48.23066548516048,
+      "desktopY": 83.49801064492769,
+      "size": 1.45,
+      "textSize": 1.05
     }
   ],
   "slides": [
