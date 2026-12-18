@@ -1,5 +1,29 @@
 {
   "subtitle": "",
   "heading": "",
-  "photos": []
+  "photos": [
+    {
+      "id": "4cc12981-ee15-43e9-9ef1-24c5c3b84f7b",
+      "image": {
+        "url": "https://res.cloudinary.com/foewxv45/image/upload/f_auto,q_auto/v1797616732/lams-studio/bi9r8rfltkwyqncrvtdd"
+      },
+      "caption": ""
+    },
+    {
+      "id": "aaff6b0c-b783-483b-9650-a17c0dbedc77",
+      "image": {
+        "url": "https://res.cloudinary.com/foewxv45/image/upload/f_auto,q_auto/v1797616660/lams-studio/qrz7asltkyu8gpbyp4cb",
+        "focalX": 54,
+        "focalY": 56
+      },
+      "caption": ""
+    },
+    {
+      "id": "399ea2d4-e40a-401f-ad69-a1270b3b30ef",
+      "image": {
+        "url": "https://res.cloudinary.com/foewxv45/image/upload/f_auto,q_auto/v1797616867/lams-studio/o6i4zmnvfvq7nz4x8x39"
+      },
+      "caption": ""
+    }
+  ]
 }
