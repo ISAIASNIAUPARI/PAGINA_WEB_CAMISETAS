@@ -39,6 +39,12 @@
       "id": "contact",
       "label": "Contacto",
       "visible": true
+    },
+    {
+      "id": "photo-gallery-galeria",
+      "label": "galeria",
+      "visible": true,
+      "type": "photo-gallery"
     }
   ]
 }
